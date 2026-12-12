@@ -312,7 +312,7 @@ export default function Home() {
       </section>
 
       {/* ---------- CTA + footer ---------- */}
-      <section className="sec snap panel last" id="demo">
+      <section className="sec panel last" id="demo">
         <div className="wrap cta">
           <div className="eyebrow">
             <b>[ 08 ]</b> Request a demo

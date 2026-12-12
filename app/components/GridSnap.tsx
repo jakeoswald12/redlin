@@ -31,6 +31,9 @@ function snap() {
   // a panel is the screen height under the header, in whole cells
   const panel = Math.max(1, Math.floor((window.innerHeight - c) / c + 0.001)) * c;
   root.style.setProperty("--panel", `${panel}px`);
+  // the last panel also takes the fraction of a cell left under the screen,
+  // so at the end of the page its top still meets the header exactly
+  root.style.setProperty("--tail", `${Math.max(0, window.innerHeight - c - panel)}px`);
 
   const panels = Array.from(document.querySelectorAll<HTMLElement>("main > section.panel"));
   panels.forEach((el) => (el.style.paddingTop = ""));

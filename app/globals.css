@@ -1573,6 +1573,13 @@ html {
   }
 }
 
+@media (min-width: 1200px) and (min-height: 640px) {
+  main > section.panel.last {
+    min-height: calc(var(--panel, 0px) + var(--tail, 0px));
+    padding-bottom: calc(var(--c) + var(--tail, 0px));
+  }
+}
+
 /* the last panel carries the footer at its foot */
 section.panel.last {
   display: flex;
