@@ -30,7 +30,7 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: var(--ink);
+  --bg: #121212; /* darker than --ink, for the dark theme only */
   --fg: var(--paper);
 }
 
