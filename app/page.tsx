@@ -5,6 +5,7 @@ import DemoForm from "./components/DemoForm";
 import Header from "./components/Header";
 import GridSnap from "./components/GridSnap";
 import Wordmark from "./components/Wordmark";
+import SnapPager from "./components/SnapPager";
 
 // Layout rules: see the header comment in globals.css. Everything sits in
 // .layout grids of whole cells; boxes carry .snap so their heights round up
@@ -75,10 +76,11 @@ export default function Home() {
   return (
     <main>
       <GridSnap />
+      <SnapPager />
       <Header />
 
       {/* ---------- Hero ---------- */}
-      <section className="hero sec snap" id="top">
+      <section className="hero sec snap panel" id="top">
         <div className="wrap layout">
           <div className="hero-text">
             <div className="eyebrow gutter">
@@ -132,34 +134,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Pilot strip ---------- */}
-      <section className="snap">
-        <div className="wrap layout">
-          <div className="pilot-q box ruled snap">
-            <h3 className="h3">First client and pilot site: Life Time.</h3>
-            <p className="small">Prototype-driven club buildouts, checked sheet by sheet.</p>
-          </div>
-          <div className="pilot-s box ruled snap">
-            <div className="stat">$1.2M</div>
-            <p className="small">review man-hours saved each year</p>
-          </div>
-          <div className="pilot-s box ruled snap">
-            <div className="stat">
-              1,540<sup>*</sup>
-            </div>
-            <p className="small">sheets checked in the pilot</p>
-          </div>
-          <div className="pilot-s box ruled snap">
-            <div className="stat">
-              612<sup>*</sup>
-            </div>
-            <p className="small">findings caught before human review</p>
-          </div>
-        </div>
-      </section>
-
       {/* ---------- Sheet check ---------- */}
-      <section className="sec snap" id="check">
+      <section className="sec snap panel" id="check">
         <div className="wrap">
           <Head
             n="01"
@@ -172,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Platform ---------- */}
-      <section className="sec snap" id="platform">
+      <section className="sec snap panel" id="platform">
         <div className="wrap">
           <Head
             n="02"
@@ -185,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Bands ---------- */}
-      <section className="sec snap" id="bands">
+      <section className="sec snap panel" id="bands">
         <div className="wrap">
           <Head
             n="03"
@@ -206,7 +182,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Tools ---------- */}
-      <section className="sec snap" id="tools">
+      <section className="sec snap panel" id="tools">
         <div className="wrap">
           <Head n="04" label="Two tools, one report" title="Drawings checks the set. Code fills in the review." body="Run one, or both on the same project." />
           <div className="layout mt">
@@ -235,9 +211,31 @@ export default function Home() {
       </section>
 
       {/* ---------- Life Time ---------- */}
-      <section className="sec snap" id="lifetime">
+      <section className="sec snap panel" id="lifetime">
         <div className="wrap">
           <Head n="05" label="Pilot · Life Time" title="Built on a real club program." />
+          <div className="layout mt">
+          <div className="pilot-q box ruled snap">
+            <h3 className="h3">Life Time</h3>
+            <p className="small">First client and pilot site</p>
+          </div>
+          <div className="pilot-s box ruled snap">
+            <div className="stat">$1.2M</div>
+            <p className="small">review man-hours saved each year</p>
+          </div>
+          <div className="pilot-s box ruled snap">
+            <div className="stat">
+              1,540<sup>*</sup>
+            </div>
+            <p className="small">sheets checked in the pilot</p>
+          </div>
+          <div className="pilot-s box ruled snap">
+            <div className="stat">
+              612<sup>*</sup>
+            </div>
+            <p className="small">findings caught before human review</p>
+          </div>
+          </div>
           <div className="layout mt">
             <div className="case-text gutter">
               <p className="lede snap">
@@ -252,8 +250,8 @@ export default function Home() {
             </div>
             <ol className="timeline">
               {[
-                ["Phase 1 · Back-test", "Ran on sets already reviewed", "Compared redlīn findings against the team’s own redlines on completed club sets."],
-                ["Phase 2 · Shadow", "Ran alongside live reviews", "Every new permit set checked in parallel with the existing QA/QC process."],
+                ["Phase 1 · Back-test", "Ran on sets already reviewed", "Compared findings with the team’s own redlines on finished sets."],
+                ["Phase 2 · Shadow", "Ran alongside live reviews", "Checked every new permit set alongside the existing QA/QC."],
                 ["Phase 3 · First pass", "redlīn goes first", "Reviewers open a banded findings report instead of a raw set."],
                 ["Today · Client", "Life Time signs on", "Rolled into the club design and construction workflow."],
               ].map(([k, t, d]) => (
@@ -269,7 +267,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Rules ---------- */}
-      <section className="sec snap" id="rules">
+      <section className="sec snap panel" id="rules">
         <div className="wrap">
           <Head n="06" label="Principles" title="Three rules it runs by." body="redlīn does the first pass. Your reviewers make every call." />
           <div className="layout mt">
@@ -292,10 +290,14 @@ export default function Home() {
       </section>
 
       {/* ---------- Team ---------- */}
-      <section className="sec snap" id="team">
+      <section className="sec snap panel" id="team">
         <div className="wrap">
           <Head n="07" label="Team" title="The people behind the redlines." />
           <div className="layout mt">
+            <div className="span-6 team-label box ruled snap">
+              <span className="label">Founding team</span>
+              <p className="small">Building redlīn with Life Time as first client.</p>
+            </div>
             {TEAM.map((m) => (
               <div className="span-6 member ruled snap" key={m.name}>
                 <div className="avatar">{m.initials}</div>
@@ -310,7 +312,7 @@ export default function Home() {
       </section>
 
       {/* ---------- CTA + footer ---------- */}
-      <section className="sec snap" id="demo">
+      <section className="sec snap panel last" id="demo">
         <div className="wrap cta">
           <div className="eyebrow">
             <b>[ 08 ]</b> Request a demo
@@ -322,9 +324,6 @@ export default function Home() {
           </p>
           <DemoForm />
         </div>
-      </section>
-
-      <section className="snap">
         <footer className="wrap">
           <div className="layout">
             <div className="span-8 tb ruled snap">
@@ -349,6 +348,8 @@ export default function Home() {
           </div>
         </footer>
       </section>
+
+
     </main>
   );
 }
