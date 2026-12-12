@@ -169,7 +169,7 @@ export default function Home() {
             title="Sorted by what each finding needs."
             body="A reviewer shouldn’t have to read a flat list of differences. Every finding lands in one of six bands, pinned to its sheet and grid."
           />
-          <div className="layout mt">
+          <div className="layout cards mt">
             {BANDS.map(([cls, title, body]) => (
               <div className="span-8 box ruled snap" key={title}>
                 <span className={`band ${cls}`}>{title}</span>
@@ -270,7 +270,7 @@ export default function Home() {
       <section className="sec snap panel" id="rules">
         <div className="wrap">
           <Head n="06" label="Principles" title="Three rules it runs by." body="redlīn does the first pass. Your reviewers make every call." />
-          <div className="layout mt">
+          <div className="layout cards mt">
             {RULES.map(([n, t, d, ex]) => (
               <div className="span-8" key={n}>
                 <div className="box ruled snap">
@@ -326,7 +326,7 @@ export default function Home() {
         </div>
         <footer className="wrap">
           <div className="layout">
-            <div className="span-8 tb ruled snap">
+            <div className="tb-brand tb ruled snap">
               <span className="label">Project</span>
               <Wordmark />
             </div>

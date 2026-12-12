@@ -53,7 +53,12 @@ export default function Header() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // the overlay covers the page, so the page underneath stays put
+    document.documentElement.classList.add("menu-open");
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("menu-open");
+    };
   }, [open]);
 
   function toggleTheme() {
@@ -98,16 +103,23 @@ export default function Header() {
       {open && (
         <nav className="menu" id="site-menu" aria-label="Site">
           <div className="wrap">
-            <ul className="menu-list">
+            <div className="eyebrow menu-eyebrow">
+              <b>[ Index ]</b> Sheet list
+            </div>
+            <ul className="layout menu-list">
               {LINKS.map(([n, label, href]) => (
                 <li key={href} className="ruled">
                   <a href={href} onClick={() => setOpen(false)}>
-                    {label}
                     <span className="label">{n}</span>
+                    {label}
                   </a>
                 </li>
               ))}
             </ul>
+            <div className="menu-foot">
+              <span>redlin.io</span>
+              <span>Esc to close</span>
+            </div>
           </div>
         </nav>
       )}

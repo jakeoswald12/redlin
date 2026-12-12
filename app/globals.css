@@ -23,9 +23,9 @@
   --fg: var(--ink);
 
   --cols: 36;
-  --ccols: 30; /* content columns between the inner margins */
+  --ccols: 32; /* content columns between the inner margins */
   --c: calc(100vw / var(--cols));
-  --inner: calc(var(--c) * 2);
+  --inner: var(--c);
   --half: calc(var(--c) / 2);
 }
 
@@ -406,29 +406,51 @@ section::after {
   display: block;
 }
 
+/* full-screen menu overlay: the sheet index, on the same grid */
 .menu {
-  position: absolute;
+  position: fixed;
   top: var(--c);
   left: 0;
   right: 0;
-  background: var(--bg);
-  box-shadow: 0 1px 0 var(--rail);
+  bottom: 0;
+  overflow-y: auto;
+  background-color: var(--bg);
+  background-image: linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px);
+  background-size: var(--c) var(--c);
+  box-shadow: inset 0 1px 0 var(--rail);
+  padding: var(--c) 0;
+}
+
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+.menu-eyebrow {
+  margin-bottom: var(--c);
 }
 
 .menu-list {
   list-style: none;
 }
 
+.menu-list li {
+  grid-column: span 16 !important;
+  background: var(--bg);
+}
+
 .menu-list a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: var(--c);
-  padding: 0 var(--half);
+  height: calc(var(--c) * 2);
+  padding: 0 var(--half) 0 0;
   font-family: var(--font-display), monospace;
   font-weight: 700;
-  letter-spacing: -0.06em;
-  font-size: clamp(18px, calc(var(--c) * 0.46), 26px);
+  letter-spacing: -0.075em;
+  font-size: var(--c);
+  line-height: calc(var(--c) * 2);
+  white-space: nowrap;
 }
 
 .menu-list a:hover {
@@ -436,16 +458,46 @@ section::after {
   color: var(--bg);
 }
 
-.menu-list .label {
-  color: inherit;
-  opacity: 0.6;
-  letter-spacing: 0.06em;
+.menu-list a:hover .label {
+  color: var(--bg);
 }
 
-@media (min-width: 760px) {
-  .menu-list {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+.menu-list .label {
+  flex: none;
+  color: var(--red);
+  letter-spacing: 0.06em;
+  width: calc(var(--c) * 2);
+  text-align: center;
+}
+
+.menu-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--c);
+  line-height: var(--c);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1199px) {
+  .menu-list li {
+    grid-column: 1 / -1 !important;
+  }
+  .menu-list a {
+    height: var(--c);
+    line-height: var(--c);
+    font-size: calc(var(--c) * 0.6);
+  }
+}
+
+@media (max-width: 759px) {
+  .menu-eyebrow,
+  .menu-foot {
+    padding-left: var(--half);
+    padding-right: var(--half);
   }
 }
 
@@ -614,11 +666,11 @@ section::after {
 
 /* ---------- Hero ---------- */
 .hero-text {
-  grid-column: 1 / 15 !important;
+  grid-column: 1 / 16 !important;
 }
 
 .hero-visual {
-  grid-column: 16 / -1 !important;
+  grid-column: 18 / -1 !important;
   position: relative;
   margin-top: var(--c);
 }
@@ -810,7 +862,7 @@ section::after {
 
 /* ---------- Pilot strip ---------- */
 .pilot-q {
-  grid-column: span 6 !important;
+  grid-column: span 8 !important;
 }
 
 .pilot-s {
@@ -975,11 +1027,11 @@ section::after {
 }
 
 .flow-copy {
-  grid-column: 1 / 13 !important;
+  grid-column: 1 / 14 !important;
 }
 
 .app {
-  grid-column: 14 / -1 !important;
+  grid-column: 15 / -1 !important;
 }
 
 @media (max-width: 1199px) {
@@ -1126,21 +1178,41 @@ section::after {
 }
 
 /* ---------- Grids of cells ---------- */
-/* desktop content is 30 cells: thirds (10), halves (15), fifths (6) */
-.span-8 {
-  grid-column: span 10 !important;
+/* desktop content is 32 cells: thirds are 10 cells with one-cell gutters,
+   halves 16, the team row a label of 8 plus four of 6 */
+.span-8:nth-child(3n + 1) {
+  grid-column: 1 / 11 !important;
+}
+
+.span-8:nth-child(3n + 2) {
+  grid-column: 12 / 22 !important;
+}
+
+.span-8:nth-child(3n) {
+  grid-column: 23 / -1 !important;
+}
+
+.cards {
+  row-gap: var(--c);
 }
 
 .span-12 {
-  grid-column: span 15 !important;
+  grid-column: span 16 !important;
 }
 
 .span-6 {
   grid-column: span 6 !important;
 }
 
+.span-6.team-label {
+  grid-column: span 8 !important;
+}
+
 @media (max-width: 1199px) {
-  .span-8,
+  .cards {
+    row-gap: 0;
+  }
+  .span-8:nth-child(n),
   .span-12,
   .span-6 {
     grid-column: span 8 !important;
@@ -1151,7 +1223,7 @@ section::after {
 }
 
 @media (max-width: 759px) {
-  .span-8,
+  .span-8:nth-child(n),
   .span-12,
   .span-6.team-label {
     grid-column: 1 / -1 !important;
@@ -1204,11 +1276,11 @@ section::after {
 
 /* ---------- Life Time case ---------- */
 .case-text {
-  grid-column: 1 / 15 !important;
+  grid-column: 1 / 16 !important;
 }
 
 .timeline {
-  grid-column: 16 / -1 !important;
+  grid-column: 17 / -1 !important;
   list-style: none;
   box-shadow: inset 1px 0 0 var(--rule);
 }
@@ -1355,12 +1427,16 @@ section::after {
   grid-column: span 5 !important;
 }
 
+.tb-brand {
+  grid-column: span 12 !important;
+}
+
 .demo-form input {
   grid-column: span 8 !important;
 }
 
 .demo-form .btn {
-  grid-column: span 6 !important;
+  grid-column: span 8 !important;
 }
 
 @media (max-width: 1199px) {
@@ -1506,4 +1582,22 @@ section.panel.last {
 section.panel.last > footer {
   margin-top: auto;
   padding-top: var(--c);
+}
+
+@media (max-width: 1199px) {
+  .tb-brand {
+    grid-column: span 8 !important;
+  }
+}
+
+@media (max-width: 759px) {
+  .tb-brand {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .menu-list .label {
+    width: var(--c);
+  }
 }
