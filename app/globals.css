@@ -3,7 +3,7 @@
      tone is a mix of charcoal and off-white. */
   --ink: #1f1f1f;
   --paper: #f2f2f2;
-  --red: #ff0000;
+  --red: #e10e0e;
   --paper-2: color-mix(in srgb, var(--ink) 5%, var(--paper));
   --ink-2: color-mix(in srgb, var(--paper) 6%, var(--ink));
   --ink-3: color-mix(in srgb, var(--paper) 3%, var(--ink));
@@ -14,8 +14,11 @@
   --on-dark: color-mix(in srgb, var(--paper) 78%, var(--ink));
   --on-dark-muted: color-mix(in srgb, var(--paper) 55%, var(--ink));
   --radius: 0;
-  --max: 1200px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --gutter: clamp(10px, 1.6vw, 24px); /* page edge to drawing frame */
+  --inner: clamp(16px, 2.6vw, 44px); /* frame to content */
+  --rail: color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --rail-dark: color-mix(in srgb, var(--paper) 16%, var(--ink));
+  --cell: 32px; /* background grid module */
 }
 
 * {
@@ -62,9 +65,8 @@ p {
 }
 
 .wrap {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  margin: 0 var(--gutter);
+  padding: 0 var(--inner);
 }
 
 .eyebrow {
@@ -1371,4 +1373,238 @@ section {
   margin-top: 10px !important;
   font-size: 15px !important;
   color: var(--on-dark);
+}
+
+/* ==========================================================================
+   Drawing frame: an endless background grid, two full-height rails at the
+   page edges, a full-width rule between every section, and a red "+" where
+   each rule meets a rail. Content sits inside that frame like a sheet.
+   ========================================================================== */
+main {
+  position: relative;
+  counter-reset: sec;
+  background-color: var(--paper);
+  background-image: linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: var(--gutter) 0;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gutter);
+  right: var(--gutter);
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
+  pointer-events: none;
+  z-index: 3;
+}
+
+section {
+  border-top: 1px solid var(--rail);
+}
+
+/* registration crosses where each section rule meets the rails */
+section::before,
+section::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(var(--red), var(--red)) center / 11px 1.5px no-repeat,
+    linear-gradient(var(--red), var(--red)) center / 1.5px 11px no-repeat;
+  z-index: 4;
+  pointer-events: none;
+}
+
+section::before {
+  left: calc(var(--gutter) - 5px);
+}
+
+section::after {
+  right: calc(var(--gutter) - 5px);
+}
+
+.dark {
+  background-color: var(--ink);
+  background-image: linear-gradient(color-mix(in srgb, var(--paper) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--paper) 5%, transparent) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: var(--gutter) 0;
+  border-top-color: var(--rail-dark);
+}
+
+.pilot,
+.pilot-section {
+  background: color-mix(in srgb, var(--paper-2) 85%, transparent);
+}
+
+.gridbg {
+  display: none;
+}
+
+/* Section labels read like drawing references: [ 01 ] SHEET CHECK */
+.eyebrow {
+  counter-increment: sec;
+}
+
+.eyebrow::before {
+  content: "[ " counter(sec, decimal-leading-zero) " ]";
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+/* Section heads sit in their own ruled band, full width between the rails */
+.section-head {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+  border-bottom: 1px solid var(--rail);
+  margin-left: calc(-1 * var(--inner));
+  margin-right: calc(-1 * var(--inner));
+  padding-left: var(--inner);
+  padding-right: var(--inner);
+}
+
+.section-head .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.section-head h2 {
+  margin-bottom: 0;
+  max-width: 16ch;
+}
+
+.section-head p {
+  max-width: 52ch;
+}
+
+.dark .section-head {
+  border-bottom-color: var(--rail-dark);
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+  .section-head p {
+    margin-top: 16px;
+  }
+}
+
+.section {
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+
+/* Cells: shared hairlines instead of floating cards */
+.tools,
+.rules,
+.team {
+  gap: 0;
+  border: 1px solid var(--rail);
+  background: var(--paper);
+}
+
+.tool {
+  border: 0;
+  border-left: 1px solid var(--rail);
+}
+
+.tool:first-child {
+  border-left: 0;
+}
+
+.rules {
+  border-color: var(--rail-dark);
+  background: var(--ink);
+}
+
+.rule {
+  border-top: 0;
+  border-left: 1px solid var(--rail-dark);
+  padding: 26px 24px 30px;
+}
+
+.rule:first-child {
+  border-left: 0;
+}
+
+.member {
+  border-top: 0;
+  border-left: 1px solid var(--rail);
+  padding: 26px 24px 30px;
+}
+
+.member:first-child {
+  border-left: 0;
+}
+
+.bands {
+  border-color: var(--rail);
+  background: var(--rail);
+}
+
+@media (max-width: 860px) {
+  .tool,
+  .rule,
+  .member {
+    border-left: 0;
+    border-top: 1px solid var(--rail);
+  }
+  .rule {
+    border-top-color: var(--rail-dark);
+  }
+  .tool:first-child,
+  .rule:first-child,
+  .member:first-child {
+    border-top: 0;
+  }
+  .team .member:nth-child(2) {
+    border-top: 0;
+    border-left: 1px solid var(--rail);
+  }
+  .team .member:nth-child(4) {
+    border-left: 1px solid var(--rail);
+  }
+}
+
+.sheet-card {
+  box-shadow: none;
+  border-color: var(--rail);
+}
+
+.pilot-inner > div {
+  border-left-color: var(--rail);
+}
+
+.pilot {
+  border-bottom: 0;
+}
+
+.nav {
+  border-bottom-color: var(--rail);
+}
+
+.titleblock,
+.fineprint {
+  border-top-color: var(--rail-dark);
+}
+
+.titleblock > div {
+  border-left-color: var(--rail-dark);
+}
+
+.nav .wrap {
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
 }
