@@ -1416,3 +1416,14 @@ section::after {
   line-height: var(--c);
   white-space: nowrap;
 }
+
+/* no rubber-band overscroll: the sticky header never pulls away from the top */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* header controls run flush to the right rail */
+.nav .nav-inner {
+  padding-right: 0;
+}
