@@ -71,116 +71,97 @@ const SHEETS = [
   ["E-301", "Lighting"],
 ] as const;
 
+function Row({ t, sub, right }: { t: React.ReactNode; sub?: React.ReactNode; right?: React.ReactNode }) {
+  return (
+    <div className="row ruled snap">
+      <div>
+        <div className="t">{t}</div>
+        {sub && <div className="sub">{sub}</div>}
+      </div>
+      {right && <div className="right">{right}</div>}
+    </div>
+  );
+}
+
 function Panel({ k }: { k: string }) {
   if (k === "set")
     return (
-      <div className="app-body">
+      <>
         {[
           ["Permit set, Rev 2", "86 sheets · PDF", "Set"],
           ["Prototype v4", "92 sheets · PDF", "Prototype"],
           ["CN-11 to CN-14", "4 change notices", "Notices"],
         ].map(([a, b, c]) => (
-          <div className="app-row" key={a}>
-            <div>
-              <div>{a}</div>
-              <div className="sub">{b}</div>
-            </div>
-            <div className="right">{c}</div>
-          </div>
+          <Row key={a} t={a} sub={b} right={c} />
         ))}
-        <div className="app-row" style={{ borderStyle: "dashed" }}>
-          <div>
-            <div style={{ color: "var(--paper)" }}>Read in this browser. Not uploaded.</div>
-            <div className="sub">3 sources · 182 sheets indexed</div>
-          </div>
-          <div className="right">Run check ⇧↵</div>
-        </div>
-      </div>
+        <Row t={<span className="red">Read in this browser. Not uploaded.</span>} sub="3 sources · 182 sheets indexed" right="Run check ⇧↵" />
+      </>
     );
   if (k === "sheets")
     return (
-      <div className="app-body">
-        <div className="sheets-grid">
-          {SHEETS.map(([id, t, flag]) => (
-            <div className={`sheet-thumb ${flag ? "flag" : ""}`} key={id}>
-              <div className="art" />
-              <b>{id}</b>
-              <div className="t">{t}</div>
-            </div>
-          ))}
-        </div>
+      <div className="thumbs">
+        {SHEETS.map(([id, t, flag]) => (
+          <div className={`thumb ruled ${flag ? "flag" : ""}`} key={id}>
+            <div className="art" />
+            <b>{id}</b>
+            <div className="t">{t}</div>
+          </div>
+        ))}
       </div>
     );
   if (k === "findings")
     return (
-      <div className="app-body">
+      <>
         {FINDINGS.map(([cls, band, title, where, n]) => (
-          <div className="app-row" key={title}>
-            <div>
-              <div>{title}</div>
-              <div className="sub">{where}</div>
-            </div>
-            <div className="right">
-              <span className={`band ${cls}`}>{band}</span>
-              <div style={{ marginTop: 4 }}>{n}</div>
-            </div>
-          </div>
+          <Row
+            key={title}
+            t={title}
+            sub={`${where} · ${n}`}
+            right={<span className={`band ${cls}`}>{band}</span>}
+          />
         ))}
-        <div className="sub mono" style={{ color: "var(--on-dark-muted)", padding: "4px 2px" }}>
-          47 findings from 212 differences
-        </div>
-      </div>
+        <Row t={<span className="small">47 findings from 212 differences</span>} />
+      </>
     );
   if (k === "code")
     return (
-      <div className="app-body" style={{ overflowX: "auto" }}>
-        <table className="app-table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th>Answer</th>
-              <th>Source</th>
-            </tr>
-          </thead>
-          <tbody>
-            {CODE.map(([a, b, c]) => (
-              <tr key={a}>
-                <td>{a}</td>
-                <td className={b === "Not Found" ? "nf" : ""}>{b}</td>
-                <td className="src">{c === "—" ? "—" : `§ ${c}`}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <>
+        <div className="code-row th ruled">
+          <span>Item</span>
+          <span>Answer</span>
+          <span>Source</span>
+        </div>
+        {CODE.map(([a, b, c]) => (
+          <div className="code-row ruled snap" key={a}>
+            <span>{a}</span>
+            <span className={b === "Not Found" ? "nf" : ""}>{b}</span>
+            <span className="src">{c === "—" ? "—" : `§ ${c}`}</span>
+          </div>
+        ))}
+      </>
     );
   return (
-    <div className="app-body">
-      <div className="app-row">
-        <div>
-          <div>redlīn QA/QC report</div>
-          <div className="sub">Sample club · permit set Rev 2 · 33 findings · 6 code items</div>
-        </div>
-        <div className="right">PDF</div>
-      </div>
-      {[
-        ["band-must", "Must fix", true],
-        ["band-decide", "Needs a decision", true],
-        ["band-look", "Look at the spot", true],
-        ["band-clean", "Clean up", true],
-        ["band-send", "Send to another team", false],
-        ["band-keep", "Keep out of the report", false],
-      ].map(([cls, label, on]) => (
-        <div className="app-row" key={label as string} style={{ opacity: on ? 1 : 0.5 }}>
-          <span className={`band ${cls}`}>{label}</span>
+    <>
+      <Row t="redlīn QA/QC report" sub="Sample club · Rev 2 · 33 findings · 6 code items" right="PDF" />
+      {(
+        [
+          ["band-must", "Must fix", true],
+          ["band-decide", "Needs a decision", true],
+          ["band-look", "Look at the spot", true],
+          ["band-clean", "Clean up", true],
+          ["band-send", "Send to another team", false],
+          ["band-keep", "Keep out of the report", false],
+        ] as const
+      ).map(([cls, label, on]) => (
+        <div className="row ruled snap" key={label} style={{ alignItems: "center", opacity: on ? 1 : 0.5 }}>
+          <span>
+            <span className={`band ${cls}`}>{label}</span>
+          </span>
           <div className="right">{on ? "✓ Included" : "Excluded"}</div>
         </div>
       ))}
-      <div className="app-row" style={{ borderColor: "var(--red)" }}>
-        <div>sample-club-rev2-qaqc.pdf is ready</div>
-        <div className="right" style={{ color: "var(--red)" }}>Export ↓</div>
-      </div>
-    </div>
+      <Row t="sample-club-rev2-qaqc.pdf is ready" right={<span className="red">Export ↓</span>} />
+    </>
   );
 }
 
@@ -188,14 +169,14 @@ export default function Workflow() {
   const [i, setI] = useState(0);
   const s = STEPS[i];
   return (
-    <div>
-      <div className="flow-tabs" role="tablist">
+    <div className="mt">
+      <div className="tabs" role="tablist">
         {STEPS.map((st, idx) => (
           <button
             key={st.key}
             role="tab"
             aria-selected={i === idx}
-            className={i === idx ? "on" : ""}
+            className={`btn snap-w ${i === idx ? "on" : ""}`}
             onClick={() => setI(idx)}
             type="button"
           >
@@ -204,23 +185,18 @@ export default function Workflow() {
           </button>
         ))}
       </div>
-      <div className="flow-panel">
-        <div className="flow-copy">
-          <h3>{s.title}</h3>
-          <p>{s.body}</p>
+      <div className="layout mt">
+        <div className="flow-copy gutter snap">
+          <h3 className="h3">{s.title}</h3>
+          <p className="body mt-half">{s.body}</p>
           <ul>
             {s.points.map((p) => (
               <li key={p}>{p}</li>
             ))}
           </ul>
         </div>
-        <div className="app">
+        <div className="app ruled snap">
           <div className="app-bar">
-            <div className="dots">
-              <i />
-              <i />
-              <i />
-            </div>
             <span>Sample club / Permit set, Rev 2 / {s.label}</span>
             <span>⌘K</span>
           </div>

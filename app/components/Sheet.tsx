@@ -123,7 +123,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
       {CLOUDS.map((c) => (
         <g key={c.n} className={`cloud-g ${clouds.includes(c.n) ? "on" : ""}`}>
           <path className="cloud" d={c.d} strokeWidth={activeCloud === c.n ? 3.4 : 2.2} />
-          <path d={`M${c.lx} ${c.ly} l9 -15 l9 15 z`} style={{ fill: "var(--paper)" }} stroke="var(--red)" strokeWidth={1.4} />
+          <path d={`M${c.lx} ${c.ly} l9 -15 l9 15 z`} style={{ fill: "var(--bg)" }} stroke="var(--red)" strokeWidth={1.4} />
           <text className="cloud-label" x={c.lx + 9} y={c.ly - 3} fontSize={8.5} textAnchor="middle" fontWeight={700}>{c.n}</text>
         </g>
       ))}

@@ -76,8 +76,8 @@ export default function SheetCheck() {
   const pct = scanX === null ? 0 : ((x - START) / (END - START)) * 100;
 
   return (
-    <div className="demo" ref={root}>
-      <div className="sheet-card">
+    <div className="layout mt" ref={root}>
+      <div className="demo-sheet sheet-card ruled snap">
         <div className="sheet-head">
           <span>
             <b>A-201</b> · Floor plan
@@ -91,31 +91,24 @@ export default function SheetCheck() {
       </div>
 
       <div className="demo-side">
-        <div className="demo-status">
-          <div>
-            <small>Sheet</small>
-            <b>A-201</b>
-          </div>
-          <div>
-            <small>Checked against</small>
-            <b>Prototype + CN-11–14</b>
-          </div>
-          <div>
-            <small>Tags read</small>
-            <b>
-              {read} / {TAGS.length}
-            </b>
-          </div>
-          <div>
-            <small>Status</small>
-            <b style={{ color: done ? "var(--red)" : undefined }}>{status}</b>
-          </div>
+        <div className="halves">
+          {[
+            ["Sheet", "A-201"],
+            ["Checked against", "Prototype + CN-11–14"],
+            ["Tags read", `${read} / ${TAGS.length}`],
+            ["Status", status],
+          ].map(([k, v]) => (
+            <div className="cell ruled" key={k}>
+              <small>{k}</small>
+              <b style={k === "Status" && done ? { color: "var(--red)" } : undefined}>{v}</b>
+            </div>
+          ))}
         </div>
 
         {FINDINGS.map((f) => (
           <div
             key={f.n}
-            className={`finding ${shown.includes(f.n) ? "on" : ""} ${active === f.n ? "active" : ""}`}
+            className={`finding ruled snap ${shown.includes(f.n) ? "on" : ""} ${active === f.n ? "active" : ""}`}
             onMouseEnter={() => setActive(f.n)}
             onMouseLeave={() => setActive(null)}
           >
@@ -123,7 +116,7 @@ export default function SheetCheck() {
             <div>
               <h4>{f.title}</h4>
               <p>{f.body}</p>
-              <div className="row">
+              <div className="meta">
                 <span className={`band ${f.band[0]}`}>{f.band[1]}</span>
                 <span className="grid-ref">{f.grid}</span>
               </div>
@@ -131,13 +124,11 @@ export default function SheetCheck() {
           </div>
         ))}
 
-        <div className="demo-controls">
-          <button className="btn btn-ghost" onClick={run} type="button">
+        <div className="controls mt">
+          <button className="btn snap-w" onClick={run} type="button">
             ↻ Run it again
           </button>
-          <span className="mono" style={{ color: "var(--muted)" }}>
-            Read in the browser. Not uploaded.
-          </span>
+          <span className="small">Read in the browser. Not uploaded.</span>
         </div>
       </div>
     </div>
