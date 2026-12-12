@@ -1608,3 +1608,10 @@ section.panel.last > footer {
     width: var(--c);
   }
 }
+
+/* held hidden for the first frame until the grid pass has run (see
+   gridsnap-script.ts); the background grid itself still paints */
+html.gs-wait .nav,
+html.gs-wait main {
+  visibility: hidden;
+}

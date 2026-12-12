@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight, JetBrains_Mono, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { GRID_SNAP_JS } from "./gridsnap-script";
 
 const sans = Inter_Tight({
   subsets: ["latin", "latin-ext"],
@@ -33,8 +34,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Sets the theme before first paint: a saved choice, else the system setting.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"){t="light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
+// Before first paint: the theme (a saved choice, else light), and hold the
+// page hidden until gridsnap-script.ts has laid it out on the grid.
+const themeScript = `(function(){var d=document.documentElement;d.classList.add("gs-wait");setTimeout(function(){d.classList.remove("gs-wait")},3000);try{var t=localStorage.getItem("theme");if(t!=="dark"){t="light"}d.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -48,7 +50,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script dangerouslySetInnerHTML={{ __html: GRID_SNAP_JS }} />
+      </body>
     </html>
   );
 }
