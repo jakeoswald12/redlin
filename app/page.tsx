@@ -3,11 +3,19 @@ import SheetCheck from "./components/SheetCheck";
 import Workflow from "./components/Workflow";
 import DemoForm from "./components/DemoForm";
 
-function Wordmark() {
-  // "redlīn" with the hard ī (U+012B). The macron is picked out in red.
+// The redlīn mark: Space Mono Bold, a dotless ı carrying a red macron bar.
+// `animate` runs the bounce (macron shoots right, gravity pulls it back to
+// the i, three smaller bounces, settle, loop every 3.2s).
+function Wordmark({ animate = false }: { animate?: boolean }) {
   return (
-    <span className="wordmark" aria-label="redlīn">
-      redl<span className="macron-i">ī</span>n
+    <span className="wordmark" role="img" aria-label="redlīn">
+      <span aria-hidden="true">
+        redl
+        <span className="rl-i">
+          ı<span className={`rl-bar${animate ? " rl-anim" : ""}`} />
+        </span>
+        n
+      </span>
     </span>
   );
 }
@@ -35,7 +43,7 @@ export default function Home() {
       <header className="nav">
         <div className="wrap nav-inner">
           <a href="#top" aria-label="redlīn home">
-            <Wordmark />
+            <Wordmark animate />
           </a>
           <nav className="nav-links">
             <a href="#check">Sheet check</a>

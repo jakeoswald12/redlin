@@ -1,7 +1,7 @@
 :root {
   /* Palette: dark charcoal, unsaturated off-white, true red. Every other
      tone is a mix of charcoal and off-white. */
-  --ink: #1f1f1f;
+  --ink: #1c1c1c;
   --paper: #f2f2f2;
   --red: #e10e0e;
   --paper-2: color-mix(in srgb, var(--ink) 5%, var(--paper));
@@ -1607,4 +1607,141 @@ section::after {
 .nav .wrap {
   border-left: 1px solid var(--rail);
   border-right: 1px solid var(--rail);
+}
+
+/* ==========================================================================
+   Type: Space Mono for every title and the wordmark
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+.stat-num {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 1.02;
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 3.8vw, 50px);
+  max-width: 18ch;
+}
+
+.cta h2 {
+  font-size: clamp(34px, 5vw, 64px);
+  max-width: 16ch;
+}
+
+.case h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+
+.flow-copy h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+
+.bands h3,
+.rule h3 {
+  font-size: 20px;
+}
+
+.tool-top h3 {
+  font-size: 26px;
+}
+
+.member h3 {
+  font-size: 18px;
+}
+
+/* Wordmark (07 Bounce) */
+.wordmark {
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.dark .wordmark {
+  color: var(--paper);
+}
+
+.titleblock .wordmark {
+  font-size: 30px;
+}
+
+.rl-i {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.rl-bar {
+  position: absolute;
+  left: 0.093em;
+  top: 0.19em;
+  width: 0.3em;
+  height: 0.12em;
+  background: var(--red);
+}
+
+.rl-anim {
+  animation: rl-bounce 3.2s linear infinite;
+}
+
+@keyframes rl-bounce {
+  0% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+  18% {
+    transform: translateX(1.6em);
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  36% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+  47.5% {
+    transform: translateX(0.64em);
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  59% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+  66.3% {
+    transform: translateX(0.26em);
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  73.5% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0.5, 1, 0.89, 1);
+  }
+  78% {
+    transform: translateX(0.1em);
+    animation-timing-function: cubic-bezier(0.11, 0, 0.5, 0);
+  }
+  82.5%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-anim {
+    animation: none;
+  }
+}
+
+/* leave room for the bar's 1.6em travel after the header wordmark */
+.nav-inner > a:first-child {
+  padding-right: 1.6em;
+  font-size: 24px;
 }
