@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const sans = Inter_Tight({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "redlīn · AI QA/QC for architecture teams",
+  description:
+    "redlīn checks every sheet of a permit set against your prototype and change notices, and fills in your code review with the section cited on every answer.",
+  openGraph: {
+    title: "redlīn · The first redline, before your reviewer opens the set",
+    description:
+      "AI QA/QC for architecture teams. Drawing checks against your prototype, code review with cited sections.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
