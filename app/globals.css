@@ -1,18 +1,19 @@
 :root {
-  --paper: #f4f1ea;
-  --paper-2: #ebe6db;
-  --ink: #16181b;
-  --ink-2: #23262a;
-  --graphite: #3a3e44;
-  --muted: #6b6f75;
-  --line: #d6d0c3;
-  --line-dark: #33373c;
-  --red: #e5322d;
-  --red-soft: rgba(229, 50, 45, 0.1);
-  --blue: #2f5d8a;
-  --amber: #b7791f;
-  --green: #3f7d4e;
-  --radius: 10px;
+  /* Palette: dark charcoal, unsaturated off-white, true red. Every other
+     tone is a mix of charcoal and off-white. */
+  --ink: #1f1f1f;
+  --paper: #f2f2f2;
+  --red: #ff0000;
+  --paper-2: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --ink-2: color-mix(in srgb, var(--paper) 6%, var(--ink));
+  --ink-3: color-mix(in srgb, var(--paper) 3%, var(--ink));
+  --graphite: color-mix(in srgb, var(--ink) 82%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 58%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 18%, var(--paper));
+  --line-dark: color-mix(in srgb, var(--paper) 18%, var(--ink));
+  --on-dark: color-mix(in srgb, var(--paper) 78%, var(--ink));
+  --on-dark-muted: color-mix(in srgb, var(--paper) 55%, var(--ink));
+  --radius: 0;
   --max: 1200px;
   --gutter: clamp(16px, 4vw, 40px);
 }
@@ -89,7 +90,7 @@ p {
   align-items: center;
   gap: 10px;
   padding: 13px 20px;
-  border-radius: 999px;
+  border-radius: 0;
   font-weight: 500;
   font-size: 15px;
   border: 1px solid transparent;
@@ -104,11 +105,11 @@ p {
 
 .btn-red {
   background: var(--red);
-  color: #fff;
+  color: var(--paper);
 }
 
 .btn-red:hover {
-  background: #cc2622;
+  background: color-mix(in srgb, var(--red) 85%, var(--ink));
 }
 
 .btn-ghost {
@@ -250,9 +251,9 @@ p {
   align-items: center;
   gap: 8px;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--paper);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -264,8 +265,8 @@ p {
 .pill .dot {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
-  background: var(--green);
+  border-radius: 0;
+  background: var(--red);
 }
 
 @media (max-width: 920px) {
@@ -276,10 +277,10 @@ p {
 
 /* ---------- Sheet (shared) ---------- */
 .sheet-card {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 30px 60px -30px rgba(22, 24, 27, 0.35);
+  border-radius: 0;
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ink) 35%, transparent);
   overflow: hidden;
 }
 
@@ -304,7 +305,7 @@ p {
   display: block;
   width: 100%;
   height: auto;
-  background: #fbfaf6;
+  background: var(--paper);
 }
 
 .sheet-svg .wall {
@@ -320,7 +321,7 @@ p {
 }
 
 .sheet-svg .gridline {
-  stroke: #b9b3a6;
+  stroke: var(--muted);
   stroke-width: 0.8;
   stroke-dasharray: 6 4;
 }
@@ -331,13 +332,13 @@ p {
 }
 
 .sheet-svg .bubble {
-  fill: #fff;
+  fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 1;
 }
 
 .sheet-svg .tag {
-  fill: #fff;
+  fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 1;
 }
@@ -360,15 +361,15 @@ p {
   width: min(320px, 80%);
   background: var(--ink);
   color: var(--paper);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 16px 18px;
-  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 50px -20px color-mix(in srgb, var(--ink) 60%, transparent);
 }
 
 .finding-float .meta {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: #9da2a8;
+  color: var(--on-dark-muted);
   display: flex;
   justify-content: space-between;
 }
@@ -381,7 +382,7 @@ p {
 
 .finding-float p {
   font-size: 14px;
-  color: #c9ccd0;
+  color: var(--on-dark);
 }
 
 .band {
@@ -392,7 +393,7 @@ p {
   font-size: 11px;
   letter-spacing: 0.04em;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 0;
   margin-top: 12px;
   white-space: nowrap;
 }
@@ -401,58 +402,57 @@ p {
   content: "";
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   background: currentColor;
 }
 
+.band {
+  border: 1px solid currentColor;
+}
+
 .band-must {
-  color: var(--red);
-  background: var(--red-soft);
+  color: var(--paper);
+  background: var(--red);
+  border-color: var(--red);
 }
 
 .band-decide {
-  color: var(--amber);
-  background: rgba(183, 121, 31, 0.12);
+  color: var(--red);
 }
 
 .band-look {
-  color: var(--blue);
-  background: rgba(47, 93, 138, 0.12);
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
 }
 
 .band-clean {
-  color: var(--green);
-  background: rgba(63, 125, 78, 0.12);
+  color: var(--ink);
 }
 
 .band-send {
-  color: #7a4fa0;
-  background: rgba(122, 79, 160, 0.12);
+  color: var(--ink);
+  border-style: dashed;
 }
 
 .band-keep {
   color: var(--muted);
-  background: rgba(107, 111, 117, 0.12);
-}
-
-.dark .band-decide {
-  color: #e0a84a;
+  border-style: dashed;
 }
 
 .dark .band-look {
-  color: #7fb0dd;
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
 }
 
-.dark .band-clean {
-  color: #7cc08c;
-}
-
+.dark .band-clean,
 .dark .band-send {
-  color: #b996dc;
+  color: var(--paper);
 }
 
 .dark .band-keep {
-  color: #a2a6ab;
+  color: var(--on-dark-muted);
 }
 
 /* ---------- Sections ---------- */
@@ -485,11 +485,11 @@ section {
 }
 
 .dark .section-head p {
-  color: #b5b9be;
+  color: var(--on-dark);
 }
 
 .dark .eyebrow {
-  color: #8d9298;
+  color: var(--on-dark-muted);
 }
 
 /* ---------- Pilot strip ---------- */
@@ -588,12 +588,12 @@ section {
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
 }
 
 .demo-status div {
-  background: #fff;
+  background: var(--paper);
   padding: 12px 14px;
 }
 
@@ -612,9 +612,9 @@ section {
 }
 
 .finding {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 0;
   padding: 14px 16px;
   display: grid;
   grid-template-columns: 26px 1fr;
@@ -636,7 +636,7 @@ section {
 .finding-num {
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1.5px solid var(--red);
   color: var(--red);
   font-family: var(--font-mono), monospace;
@@ -684,7 +684,7 @@ section {
 .progress {
   height: 3px;
   background: var(--line);
-  border-radius: 2px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -701,8 +701,8 @@ section {
 }
 
 .sheet-svg .tag-read {
-  fill: rgba(63, 125, 78, 0.12);
-  stroke: var(--green);
+  fill: var(--line);
+  stroke-width: 2;
 }
 
 .cloud-g {
@@ -725,7 +725,7 @@ section {
   display: flex;
   gap: 4px;
   border: 1px solid var(--line-dark);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 4px;
   width: max-content;
   max-width: 100%;
@@ -736,11 +736,11 @@ section {
 .flow-tabs button {
   background: none;
   border: 0;
-  color: #9da2a8;
+  color: var(--on-dark-muted);
   font-family: inherit;
   font-size: 14px;
   padding: 9px 16px;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
@@ -772,7 +772,7 @@ section {
 }
 
 .flow-copy p {
-  color: #b5b9be;
+  color: var(--on-dark);
   font-size: 17px;
 }
 
@@ -788,7 +788,7 @@ section {
   display: flex;
   gap: 10px;
   font-size: 15px;
-  color: #d5d8db;
+  color: var(--on-dark);
 }
 
 .flow-copy li::before {
@@ -799,7 +799,7 @@ section {
 .app {
   background: var(--ink-2);
   border: 1px solid var(--line-dark);
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
   font-size: 14px;
 }
@@ -812,7 +812,7 @@ section {
   border-bottom: 1px solid var(--line-dark);
   font-family: var(--font-mono), monospace;
   font-size: 11.5px;
-  color: #8d9298;
+  color: var(--on-dark-muted);
   gap: 10px;
 }
 
@@ -824,7 +824,7 @@ section {
 .app-bar .dots i {
   width: 9px;
   height: 9px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--line-dark);
   display: block;
 }
@@ -842,21 +842,21 @@ section {
   align-items: center;
   padding: 11px 13px;
   border: 1px solid var(--line-dark);
-  border-radius: 8px;
-  background: #1b1d21;
+  border-radius: 0;
+  background: var(--ink-3);
 }
 
 .app-row .sub {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: #8d9298;
+  color: var(--on-dark-muted);
   margin-top: 2px;
 }
 
 .app-row .right {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: #9da2a8;
+  color: var(--on-dark-muted);
   text-align: right;
 }
 
@@ -877,7 +877,7 @@ section {
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8d9298;
+  color: var(--on-dark-muted);
   padding: 8px 10px;
   border-bottom: 1px solid var(--line-dark);
 }
@@ -891,7 +891,7 @@ section {
 .app-table td.src {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  color: #e9a19e;
+  color: var(--red);
   white-space: nowrap;
 }
 
@@ -908,16 +908,16 @@ section {
 
 .sheet-thumb {
   border: 1px solid var(--line-dark);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 10px;
-  background: #1b1d21;
+  background: var(--ink-3);
 }
 
 .sheet-thumb .art {
   height: 52px;
-  border-radius: 4px;
-  background: repeating-linear-gradient(0deg, transparent 0 9px, #2c3035 9px 10px),
-    repeating-linear-gradient(90deg, transparent 0 9px, #2c3035 9px 10px), #202327;
+  border-radius: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 9px, var(--line-dark) 9px 10px),
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--line-dark) 9px 10px), var(--ink-3);
   margin-bottom: 8px;
   position: relative;
 }
@@ -928,7 +928,7 @@ section {
   width: 18px;
   height: 14px;
   border: 1.5px solid var(--red);
-  border-radius: 8px;
+  border-radius: 0;
   right: 10px;
   top: 12px;
 }
@@ -940,7 +940,7 @@ section {
 
 .sheet-thumb div.t {
   font-size: 11.5px;
-  color: #8d9298;
+  color: var(--on-dark-muted);
 }
 
 @media (max-width: 920px) {
@@ -956,7 +956,7 @@ section {
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -993,9 +993,9 @@ section {
 }
 
 .tool {
-  background: #fff;
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -1088,7 +1088,7 @@ section {
 }
 
 .rule p {
-  color: #b5b9be;
+  color: var(--on-dark);
   font-size: 16px;
 }
 
@@ -1096,10 +1096,10 @@ section {
   margin-top: 18px;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  color: #d5d8db;
+  color: var(--on-dark);
   padding: 10px 12px;
   border: 1px solid var(--line-dark);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--ink-2);
 }
 
@@ -1150,7 +1150,7 @@ section {
   top: 6px;
   width: 12px;
   height: 12px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--paper);
   border: 2px solid var(--red);
 }
@@ -1197,7 +1197,7 @@ section {
 
 .cta p {
   font-size: 19px;
-  color: #b5b9be;
+  color: var(--on-dark);
   max-width: 52ch;
   margin: 0 auto;
 }
@@ -1229,7 +1229,7 @@ section {
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8d9298;
+  color: var(--on-dark-muted);
   margin-bottom: 6px;
 }
 
@@ -1239,14 +1239,14 @@ section {
 
 .titleblock span {
   font-size: 14px;
-  color: #d5d8db;
+  color: var(--on-dark);
 }
 
 .fineprint {
   border-top: 1px solid var(--line-dark);
   padding: 18px 0 28px;
   font-size: 13px;
-  color: #8d9298;
+  color: var(--on-dark-muted);
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1306,7 +1306,7 @@ section {
 .avatar {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--ink);
   color: var(--paper);
   display: grid;
@@ -1321,7 +1321,7 @@ section {
   content: "";
   position: absolute;
   inset: -5px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1.5px dashed var(--red);
 }
 
@@ -1353,7 +1353,7 @@ section {
 .demo-form input {
   flex: 1 1 200px;
   padding: 13px 18px;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--line-dark);
   background: var(--ink-2);
   color: var(--paper);
@@ -1370,5 +1370,5 @@ section {
   flex-basis: 100%;
   margin-top: 10px !important;
   font-size: 15px !important;
-  color: #b5b9be;
+  color: var(--on-dark);
 }

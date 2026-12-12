@@ -108,7 +108,7 @@ export default function SheetCheck() {
           </div>
           <div>
             <small>Status</small>
-            <b style={{ color: done ? "var(--green)" : undefined }}>{status}</b>
+            <b style={{ color: done ? "var(--red)" : undefined }}>{status}</b>
           </div>
         </div>
 

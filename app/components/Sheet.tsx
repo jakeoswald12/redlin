@@ -78,7 +78,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
       {/* untagged door between locker and corridor */}
       <path className="thin" d="M120 200 a40 40 0 0 1 40 -40" />
       {/* pool outline */}
-      <rect className="thin" x={232} y={98} width={176} height={84} rx={6} strokeDasharray="4 3" />
+      <rect className="thin" x={232} y={98} width={176} height={84} strokeDasharray="4 3" />
 
       {/* dimension string */}
       <line className="thin" x1={80} y1={408} x2={560} y2={408} />
@@ -86,7 +86,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
         <line key={`dim${x}`} className="thin" x1={x - 4} y1={412} x2={x + 4} y2={404} />
       ))}
       {[140, 260, 380, 500].map((x) => (
-        <text key={`dt${x}`} x={x} y={402} fontSize={9} textAnchor="middle" fill="#6b6f75">
+        <text key={`dt${x}`} x={x} y={402} fontSize={9} textAnchor="middle" style={{ fill: "var(--muted)" }}>
           32&apos;-0&quot;
         </text>
       ))}
@@ -113,7 +113,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
         const w = t.label.length * 6.2 + 14;
         return (
           <g key={t.id}>
-            <rect className={`tag ${read ? "tag-read" : ""}`} x={t.x - w / 2} y={t.y - 10} width={w} height={18} rx={2} />
+            <rect className={`tag ${read ? "tag-read" : ""}`} x={t.x - w / 2} y={t.y - 10} width={w} height={18} />
             <text x={t.x} y={t.y + 3} fontSize={9.5} textAnchor="middle" fontWeight={600}>{t.label}</text>
           </g>
         );
@@ -123,7 +123,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
       {CLOUDS.map((c) => (
         <g key={c.n} className={`cloud-g ${clouds.includes(c.n) ? "on" : ""}`}>
           <path className="cloud" d={c.d} strokeWidth={activeCloud === c.n ? 3.4 : 2.2} />
-          <path d={`M${c.lx} ${c.ly} l9 -15 l9 15 z`} fill="#fff" stroke="var(--red)" strokeWidth={1.4} />
+          <path d={`M${c.lx} ${c.ly} l9 -15 l9 15 z`} style={{ fill: "var(--paper)" }} stroke="var(--red)" strokeWidth={1.4} />
           <text className="cloud-label" x={c.lx + 9} y={c.ly - 3} fontSize={8.5} textAnchor="middle" fontWeight={700}>{c.n}</text>
         </g>
       ))}
@@ -133,7 +133,7 @@ export default function Sheet({ scanX = null, clouds = [], highlightRead = false
         <line className="scanline" x1={scanX} y1={42} x2={scanX} y2={392} />
       )}
 
-      <text x={80} y={426} fontSize={9} fill="#6b6f75">A-201 · FLOOR PLAN · 1/8&quot; = 1&apos;-0&quot;</text>
+      <text x={80} y={426} fontSize={9} style={{ fill: "var(--muted)" }}>A-201 · FLOOR PLAN · 1/8&quot; = 1&apos;-0&quot;</text>
     </svg>
   );
 }

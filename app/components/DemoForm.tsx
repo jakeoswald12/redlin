@@ -31,7 +31,7 @@ export default function DemoForm() {
 
   if (state === "sent") {
     return (
-      <p className="form-note" style={{ color: "#7cc08c" }}>
+      <p className="form-note" style={{ color: "var(--paper)" }}>
         Thanks. We&apos;ll be in touch to set up a call.
       </p>
     );

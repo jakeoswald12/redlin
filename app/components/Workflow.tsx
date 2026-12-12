@@ -90,7 +90,7 @@ function Panel({ k }: { k: string }) {
         ))}
         <div className="app-row" style={{ borderStyle: "dashed" }}>
           <div>
-            <div style={{ color: "#7cc08c" }}>Read in this browser. Not uploaded.</div>
+            <div style={{ color: "var(--paper)" }}>Read in this browser. Not uploaded.</div>
             <div className="sub">3 sources · 182 sheets indexed</div>
           </div>
           <div className="right">Run check ⇧↵</div>
@@ -126,7 +126,7 @@ function Panel({ k }: { k: string }) {
             </div>
           </div>
         ))}
-        <div className="sub mono" style={{ color: "#8d9298", padding: "4px 2px" }}>
+        <div className="sub mono" style={{ color: "var(--on-dark-muted)", padding: "4px 2px" }}>
           47 findings from 212 differences
         </div>
       </div>
@@ -178,7 +178,7 @@ function Panel({ k }: { k: string }) {
       ))}
       <div className="app-row" style={{ borderColor: "var(--red)" }}>
         <div>sample-club-rev2-qaqc.pdf is ready</div>
-        <div className="right" style={{ color: "#e9a19e" }}>Export ↓</div>
+        <div className="right" style={{ color: "var(--red)" }}>Export ↓</div>
       </div>
     </div>
   );
